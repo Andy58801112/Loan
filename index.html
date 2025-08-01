@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>房貸及信貸需求年收入試算</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 600px; margin: auto; padding: 20px; background: #fafafa; }
+    h2 { text-align: center; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input { width: 100%; padding: 8px; margin-top: 4px; font-size: 16px; }
+    .result { margin-top: 20px; padding: 10px; background: #f4f4f4; border-radius: 8px; }
+    .note { margin-top: 20px; padding: 10px; background: #fff3cd; border: 1px solid #ffeeba; border-radius: 6px; }
+    footer { text-align: center; margin-top: 20px; font-size: 14px; color: #555; }
+  </style>
+</head>
+<body>
+
+  <h2>房貸及信貸需求年收入試算</h2>
+
+  <label>房貸金額 (萬元)
+    <input type="number" id="loanA" oninput="calculate()">
+  </label>
+
+  <label>信貸金額 (萬元)
+    <input type="number" id="loanB" oninput="calculate()">
+  </label>
+
+  <label>欲購入不動產價值 (萬元)
+    <input type="number" id="propertyValue" oninput="calculate()">
+  </label>
+
+  <label>流動資產 (股票、存款、基金、保單) 總價值 (萬元)
+    <input type="number" id="liquidAssets" oninput="calculate()">
+  </label>
+
+  <label>總貸款金額 (房貸+車貸+信貸+學貸+私人借貸) (萬元)
+    <input type="number" id="totalLoan" oninput="calculate()">
+  </label>
+
+  <div class="result" id="result"></div>
+
+  <div class="note">
+    <strong>注意事項：</strong>
+    <ol>
+      <li>年收入需端看報稅之 1.薪資 2.股利 條目</li>
+      <li>試算人之年收入需大於該試算數字才有可能承作</li>
+      <li>資產比需大於 <strong>1.55</strong> 銀行才可能承作</li>
+      <li><strong>免責聲明：</strong>此工具僅供初估，實際金額須遵照銀行指示</li>
+    </ol>
+  </div>
+
+  <footer>本工具由中國信託銀行指導設計</footer>
+
+  <script>
+    function calculate() {
+      let a = parseFloat(document.getElementById('loanA').value) || 0;
+      let b = parseFloat(document.getElementById('loanB').value) || 0;
+      let propertyValue = parseFloat(document.getElementById('propertyValue').value) || 0;
+      let liquidAssets = parseFloat(document.getElementById('liquidAssets').value) || 0;
+      let totalLoan = parseFloat(document.getElementById('totalLoan').value) || 0;
+
+      let annualIncomeA = a * 0.052 / 0.6;
+      let annualIncomeB = b * 0.3 / 0.6;
+      let assetRatio = totalLoan > 0 ? ((propertyValue + liquidAssets) / totalLoan) : 0;
+
+      document.getElementById('result').innerHTML = `
+        <p>📌 30 年期房貸需求之年收入：<strong>${annualIncomeA.toFixed(2)}</strong> 萬元</p>
+        <p>📌 信貸需求之年收入：<strong>${annualIncomeB.toFixed(2)}</strong> 萬元</p>
+        <p>📌 資產比：<strong>${assetRatio.toFixed(2)}</strong></p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
